@@ -146,3 +146,11 @@ outputs:
     - HTML
     - RSS
     - JSON # necessary for search
+
+# Sitemap
+
+sitemap:
+  disable: false
+  filename: sitemap.xml
+  changeFreq: ""
+  priority: -1

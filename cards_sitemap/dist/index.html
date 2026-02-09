@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sitemap Cards</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #1d1e20;
+      --bg-2: #232428;
+      --panel: #2a2b2f;
+      --text: #e8e6e3;
+      --muted: #a3a3a3;
+      --line: rgba(255, 255, 255, 0.08);
+      --accent: #7dc4ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "IBM Plex Sans", "Work Sans", "Avenir Next", Arial, sans-serif;
+      margin: 0;
+      padding: 32px 24px 40px;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg), var(--bg-2));
+    }
+    header { display: flex; flex-direction: column; gap: 10px; }
+    h1 { margin: 0; font-size: 32px; letter-spacing: -0.01em; }
+    .subhead { color: var(--muted); font-size: 15px; line-height: 1.4; }
+    .toolbar { margin-top: 14px; display:flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    input {
+      width: min(760px, 100%);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    input::placeholder { color: rgba(138, 160, 184, 0.8); }
+    .meta-row { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .card {
+      display: flex; justify-content: space-between; gap: 16px; padding: 18px;
+      border: 1px solid var(--line); border-radius: 12px;
+      text-decoration: none; color: inherit; background: var(--panel);
+      align-items: center; transition: border-color .15s ease, box-shadow .2s ease, transform .15s ease;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.02), 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,0.18);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.04), 0 16px 28px rgba(0,0,0,0.35);
+    }
+    .title { font-weight: 700; line-height: 1.2; margin-bottom: 8px; text-transform: capitalize; font-size: 18px; }
+    .url { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44ch; }
+    .sub { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .arrow { color: var(--accent); font-size: 18px; }
+    .pager { display:flex; gap: 10px; align-items: center; margin-top: 18px; }
+    .btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .page-info { color: var(--muted); font-size: 14px; }
+    footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 640px) {
+      body { padding: 26px 18px 34px; }
+      h1 { font-size: 28px; }
+      .grid { grid-template-columns: 1fr; }
+      input { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sitemap Cards</h1>
+    <div class="subhead">
+      Site: <b>danieltak.com.br</b> • Cards: <b id="count">83</b>
+    </div>
+    <div class="toolbar">
+      <input id="q" placeholder="Filter cards (title / url)..." />
+    </div>
+    <div class="pager">
+      <button class="btn" id="prev">Previous</button>
+      <button class="btn" id="next">Next</button>
+      <div class="page-info" id="pageInfo"></div>
+    </div>
+  </header>
+
+  <div class="grid" id="grid">
+    
+      <a class="card" href="https://danieltak.com.br/categorias/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias</div>
+          <div class="url">danieltak.com.br/categorias/</div>
+          <div class="sub">Last modified: 2025-11-27T00:51:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">danieltak.com.br</div>
+          <div class="url">danieltak.com.br/</div>
+          <div class="sub">Last modified: 2025-11-27T00:51:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/debates-de-tecnologia/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/debates de tecnologia</div>
+          <div class="url">danieltak.com.br/tags/debates-de-tecnologia/</div>
+          <div class="sub">Last modified: 2025-11-27T00:51:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/filosofia/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/filosofia</div>
+          <div class="url">danieltak.com.br/categorias/filosofia/</div>
+          <div class="sub">Last modified: 2025-11-27T00:51:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/gorila-vs-tubar%C3%A3o/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/gorila vs tubar%C3%A3o</div>
+          <div class="url">danieltak.com.br/tags/gorila-vs-tubar%C3%A3o/</div>
+          <div class="sub">Last modified: 2025-11-27T00:51:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/philosophy/wald-problem/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/philosophy/wald problem</div>
+          <div class="url">danieltak.com.br/posts/philosophy/wald-problem/</div>
+          <div class="sub">Last modified: 2025-11-27T00:51:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/met%C3%A1fora-de-programa%C3%A7%C3%A3o/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/met%C3%A1fora de programa%C3%A7%C3%A3o</div>
+          <div class="url">danieltak.com.br/tags/met%C3%A1fora-de-programa%C3%A7%C3%A3o/</div>
+          <div class="sub">Last modified: 2025-11-27T00:51:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts</div>
+          <div class="url">danieltak.com.br/posts/</div>
+          <div class="sub">Last modified: 2025-11-27T00:51:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/python-vs-perl/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/python vs perl</div>
+          <div class="url">danieltak.com.br/tags/python-vs-perl/</div>
+          <div class="sub">Last modified: 2025-11-27T00:51:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags</div>
+          <div class="url">danieltak.com.br/tags/</div>
+          <div class="sub">Last modified: 2025-11-27T00:51:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cooking/costela-porco/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cooking/costela porco</div>
+          <div class="url">danieltak.com.br/posts/cooking/costela-porco/</div>
+          <div class="sub">Last modified: 2025-11-26T00:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/culin%C3%A1ria/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/culin%C3%A1ria</div>
+          <div class="url">danieltak.com.br/categorias/culin%C3%A1ria/</div>
+          <div class="sub">Last modified: 2025-11-26T00:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/culin%C3%A1ria/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/culin%C3%A1ria</div>
+          <div class="url">danieltak.com.br/tags/culin%C3%A1ria/</div>
+          <div class="sub">Last modified: 2025-11-26T00:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/philosophy/gorila-shark/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/philosophy/gorila shark</div>
+          <div class="url">danieltak.com.br/posts/philosophy/gorila-shark/</div>
+          <div class="sub">Last modified: 2025-11-25T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/computer-vision/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/computer vision</div>
+          <div class="url">danieltak.com.br/categorias/computer-vision/</div>
+          <div class="sub">Last modified: 2025-07-17T16:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/fotografia/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/fotografia</div>
+          <div class="url">danieltak.com.br/tags/fotografia/</div>
+          <div class="sub">Last modified: 2025-07-17T16:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/sistema-de-vis%C3%A3o-industrial/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/sistema de vis%C3%A3o industrial</div>
+          <div class="url">danieltak.com.br/tags/sistema-de-vis%C3%A3o-industrial/</div>
+          <div class="sub">Last modified: 2025-07-17T16:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/vision/computer-vision-fundamentos/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/vision/computer vision fundamentos</div>
+          <div class="url">danieltak.com.br/posts/vision/computer-vision-fundamentos/</div>
+          <div class="sub">Last modified: 2025-07-17T16:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cooking/arroz-sushi/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cooking/arroz sushi</div>
+          <div class="url">danieltak.com.br/posts/cooking/arroz-sushi/</div>
+          <div class="sub">Last modified: 2025-03-09T00:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/yocto/postinst-intercept/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/yocto/postinst intercept</div>
+          <div class="url">danieltak.com.br/posts/yocto/postinst-intercept/</div>
+          <div class="sub">Last modified: 2025-03-09T00:10:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/linux/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/linux</div>
+          <div class="url">danieltak.com.br/categorias/linux/</div>
+          <div class="sub">Last modified: 2025-03-09T00:10:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/permission/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/permission</div>
+          <div class="url">danieltak.com.br/tags/permission/</div>
+          <div class="sub">Last modified: 2025-03-09T00:10:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/yocto/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/yocto</div>
+          <div class="url">danieltak.com.br/categorias/yocto/</div>
+          <div class="sub">Last modified: 2025-03-09T00:10:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cooking/molho-tare/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cooking/molho tare</div>
+          <div class="url">danieltak.com.br/posts/cooking/molho-tare/</div>
+          <div class="sub">Last modified: 2025-03-08T23:42:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cooking/molho-pimenta/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cooking/molho pimenta</div>
+          <div class="url">danieltak.com.br/posts/cooking/molho-pimenta/</div>
+          <div class="sub">Last modified: 2025-03-08T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cooking/molho-branco/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cooking/molho branco</div>
+          <div class="url">danieltak.com.br/posts/cooking/molho-branco/</div>
+          <div class="sub">Last modified: 2025-03-07T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/network/fibra-optica/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/network/fibra optica</div>
+          <div class="url">danieltak.com.br/posts/network/fibra-optica/</div>
+          <div class="sub">Last modified: 2024-12-23T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/fibra/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/fibra</div>
+          <div class="url">danieltak.com.br/tags/fibra/</div>
+          <div class="sub">Last modified: 2024-12-23T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/redes-de-computadores/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/redes de computadores</div>
+          <div class="url">danieltak.com.br/categorias/redes-de-computadores/</div>
+          <div class="sub">Last modified: 2024-12-23T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cooking/shitake/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cooking/shitake</div>
+          <div class="url">danieltak.com.br/posts/cooking/shitake/</div>
+          <div class="sub">Last modified: 2024-11-30T23:36:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/c++/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/c++</div>
+          <div class="url">danieltak.com.br/categorias/c++/</div>
+          <div class="sub">Last modified: 2024-11-02T20:15:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/concurrency/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/concurrency</div>
+          <div class="url">danieltak.com.br/tags/concurrency/</div>
+          <div class="sub">Last modified: 2024-11-02T20:15:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/multithreading/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/multithreading</div>
+          <div class="url">danieltak.com.br/tags/multithreading/</div>
+          <div class="sub">Last modified: 2024-11-02T20:15:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cpp/threads/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cpp/threads</div>
+          <div class="url">danieltak.com.br/posts/cpp/threads/</div>
+          <div class="sub">Last modified: 2024-11-02T20:15:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cpp/quebrando-dependencias/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cpp/quebrando dependencias</div>
+          <div class="url">danieltak.com.br/posts/cpp/quebrando-dependencias/</div>
+          <div class="sub">Last modified: 2024-10-05T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/software-design/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/software design</div>
+          <div class="url">danieltak.com.br/categorias/software-design/</div>
+          <div class="sub">Last modified: 2024-10-05T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/software-design/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/software design</div>
+          <div class="url">danieltak.com.br/tags/software-design/</div>
+          <div class="sub">Last modified: 2024-10-05T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/video/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/video</div>
+          <div class="url">danieltak.com.br/tags/video/</div>
+          <div class="sub">Last modified: 2024-10-05T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cooking/kare/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cooking/kare</div>
+          <div class="url">danieltak.com.br/posts/cooking/kare/</div>
+          <div class="sub">Last modified: 2024-09-30T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/designpattern/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/designpattern</div>
+          <div class="url">danieltak.com.br/tags/designpattern/</div>
+          <div class="sub">Last modified: 2024-09-08T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cpp/logging/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cpp/logging</div>
+          <div class="url">danieltak.com.br/posts/cpp/logging/</div>
+          <div class="sub">Last modified: 2024-09-08T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/qt/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/qt</div>
+          <div class="url">danieltak.com.br/categorias/qt/</div>
+          <div class="sub">Last modified: 2024-09-08T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/singleton/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/singleton</div>
+          <div class="url">danieltak.com.br/tags/singleton/</div>
+          <div class="sub">Last modified: 2024-09-08T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/windows/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/windows</div>
+          <div class="url">danieltak.com.br/categorias/windows/</div>
+          <div class="sub">Last modified: 2024-09-08T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/null/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/null</div>
+          <div class="url">danieltak.com.br/tags/null/</div>
+          <div class="sub">Last modified: 2024-03-21T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cpp/ponteiro-nulo/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cpp/ponteiro nulo</div>
+          <div class="url">danieltak.com.br/posts/cpp/ponteiro-nulo/</div>
+          <div class="sub">Last modified: 2024-03-21T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/ponteiros/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/ponteiros</div>
+          <div class="url">danieltak.com.br/tags/ponteiros/</div>
+          <div class="sub">Last modified: 2024-03-21T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/choices/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/choices</div>
+          <div class="url">danieltak.com.br/categorias/choices/</div>
+          <div class="sub">Last modified: 2024-03-15T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/os/choices-sistema-operacional/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/os/choices sistema operacional</div>
+          <div class="url">danieltak.com.br/posts/os/choices-sistema-operacional/</div>
+          <div class="sub">Last modified: 2024-03-15T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/linux/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/linux</div>
+          <div class="url">danieltak.com.br/tags/linux/</div>
+          <div class="sub">Last modified: 2024-03-15T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/opini%C3%A3o/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/opini%C3%A3o</div>
+          <div class="url">danieltak.com.br/categorias/opini%C3%A3o/</div>
+          <div class="sub">Last modified: 2024-03-15T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/sistema-operacional/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/sistema operacional</div>
+          <div class="url">danieltak.com.br/tags/sistema-operacional/</div>
+          <div class="sub">Last modified: 2024-03-15T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/windows/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/windows</div>
+          <div class="url">danieltak.com.br/tags/windows/</div>
+          <div class="sub">Last modified: 2024-03-15T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/os/nao-use-ifconfig/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/os/nao use ifconfig</div>
+          <div class="url">danieltak.com.br/posts/os/nao-use-ifconfig/</div>
+          <div class="sub">Last modified: 2024-03-12T19:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/redes/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/redes</div>
+          <div class="url">danieltak.com.br/tags/redes/</div>
+          <div class="sub">Last modified: 2024-03-12T19:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/os/enviar-sinal-pthread/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/os/enviar sinal pthread</div>
+          <div class="url">danieltak.com.br/posts/os/enviar-sinal-pthread/</div>
+          <div class="sub">Last modified: 2024-03-10T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/snippet/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/snippet</div>
+          <div class="url">danieltak.com.br/categorias/snippet/</div>
+          <div class="sub">Last modified: 2024-03-10T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/stl/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/stl</div>
+          <div class="url">danieltak.com.br/tags/stl/</div>
+          <div class="sub">Last modified: 2024-03-03T20:30:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/tempo/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/tempo</div>
+          <div class="url">danieltak.com.br/tags/tempo/</div>
+          <div class="sub">Last modified: 2024-03-03T20:30:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cpp/estudo-tempo/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cpp/estudo tempo</div>
+          <div class="url">danieltak.com.br/posts/cpp/estudo-tempo/</div>
+          <div class="sub">Last modified: 2024-03-03T20:30:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/gui/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/gui</div>
+          <div class="url">danieltak.com.br/tags/gui/</div>
+          <div class="sub">Last modified: 2024-02-27T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/qt/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/qt</div>
+          <div class="url">danieltak.com.br/tags/qt/</div>
+          <div class="sub">Last modified: 2024-02-27T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/qt/table-widget-word-wrap/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/qt/table widget word wrap</div>
+          <div class="url">danieltak.com.br/posts/qt/table-widget-word-wrap/</div>
+          <div class="sub">Last modified: 2024-02-27T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/tabela/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/tabela</div>
+          <div class="url">danieltak.com.br/tags/tabela/</div>
+          <div class="sub">Last modified: 2024-02-27T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/dist%C3%A2ncia/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/dist%C3%A2ncia</div>
+          <div class="url">danieltak.com.br/tags/dist%C3%A2ncia/</div>
+          <div class="sub">Last modified: 2024-02-26T23:41:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/algorithms/distancia-dois-pontos-esfera/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/algorithms/distancia dois pontos esfera</div>
+          <div class="url">danieltak.com.br/posts/algorithms/distancia-dois-pontos-esfera/</div>
+          <div class="sub">Last modified: 2024-02-26T23:41:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/php/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/php</div>
+          <div class="url">danieltak.com.br/categorias/php/</div>
+          <div class="sub">Last modified: 2024-02-26T23:41:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/trigonometria/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/trigonometria</div>
+          <div class="url">danieltak.com.br/tags/trigonometria/</div>
+          <div class="sub">Last modified: 2024-02-26T23:41:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/categorias/qml/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">categorias/qml</div>
+          <div class="url">danieltak.com.br/categorias/qml/</div>
+          <div class="sub">Last modified: 2024-02-16T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/qt/qml-singleton/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/qt/qml singleton</div>
+          <div class="url">danieltak.com.br/posts/qt/qml-singleton/</div>
+          <div class="sub">Last modified: 2024-02-16T20:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/os/linux-time/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/os/linux time</div>
+          <div class="url">danieltak.com.br/posts/os/linux-time/</div>
+          <div class="sub">Last modified: 2024-02-15T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/qt/maximizar-minimizar-janela-x11-qt/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/qt/maximizar minimizar janela x11 qt</div>
+          <div class="url">danieltak.com.br/posts/qt/maximizar-minimizar-janela-x11-qt/</div>
+          <div class="sub">Last modified: 2024-02-11T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/x11/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/x11</div>
+          <div class="url">danieltak.com.br/tags/x11/</div>
+          <div class="sub">Last modified: 2024-02-11T23:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/parser/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/parser</div>
+          <div class="url">danieltak.com.br/tags/parser/</div>
+          <div class="sub">Last modified: 2024-02-07T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/xml/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/xml</div>
+          <div class="url">danieltak.com.br/tags/xml/</div>
+          <div class="sub">Last modified: 2024-02-07T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/misc/xml/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/misc/xml</div>
+          <div class="url">danieltak.com.br/posts/misc/xml/</div>
+          <div class="sub">Last modified: 2024-02-07T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/cpp/alinhamento-estrutura/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/cpp/alinhamento estrutura</div>
+          <div class="url">danieltak.com.br/posts/cpp/alinhamento-estrutura/</div>
+          <div class="sub">Last modified: 2024-02-06T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/estrutura/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/estrutura</div>
+          <div class="url">danieltak.com.br/tags/estrutura/</div>
+          <div class="sub">Last modified: 2024-02-06T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/struct/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/struct</div>
+          <div class="url">danieltak.com.br/tags/struct/</div>
+          <div class="sub">Last modified: 2024-02-06T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/posts/misc/ola-mundo/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">posts/misc/ola mundo</div>
+          <div class="url">danieltak.com.br/posts/misc/ola-mundo/</div>
+          <div class="sub">Last modified: 2024-02-05T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/tags/olamundo/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">tags/olamundo</div>
+          <div class="url">danieltak.com.br/tags/olamundo/</div>
+          <div class="sub">Last modified: 2024-02-05T21:11:32-03:00</div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/arquivos/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">arquivos</div>
+          <div class="url">danieltak.com.br/arquivos/</div>
+          
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+      <a class="card" href="https://danieltak.com.br/procurar/" target="_blank" rel="noopener noreferrer">
+        <div class="meta">
+          <div class="title">procurar</div>
+          <div class="url">danieltak.com.br/procurar/</div>
+          
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    
+  </div>
+
+  <footer>Tip: type to filter. Each card opens the original page in a new tab.</footer>
+
+  <script>
+    const q = document.getElementById('q');
+    const cards = [...document.querySelectorAll('.card')];
+    const count = document.getElementById('count');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const pageInfo = document.getElementById('pageInfo');
+    const PAGE_SIZE = 24;
+    let page = 1;
+    let filtered = cards;
+
+    function paginate() {
+      const total = filtered.length;
+      const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      page = Math.min(page, pages);
+
+      const start = (page - 1) * PAGE_SIZE;
+      const end = start + PAGE_SIZE;
+
+      filtered.forEach((c, i) => {
+        c.style.display = (i >= start && i < end) ? '' : 'none';
+      });
+
+      count.textContent = total;
+      prevBtn.disabled = page <= 1;
+      nextBtn.disabled = page >= pages;
+      pageInfo.textContent = `Page ${page} of ${pages} • ${total} cards`;
+    }
+
+    function applyFilter() {
+      const term = q.value.toLowerCase().trim();
+      filtered = cards.filter(c => !term || c.innerText.toLowerCase().includes(term));
+      page = 1;
+      paginate();
+    }
+
+    prevBtn.addEventListener('click', () => {
+      page = Math.max(1, page - 1);
+      paginate();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    nextBtn.addEventListener('click', () => {
+      page = page + 1;
+      paginate();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    q.addEventListener('input', applyFilter);
+    paginate();
+  </script>
+</body>
+</html>
