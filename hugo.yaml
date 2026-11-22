@@ -1,7 +1,6 @@
 baseURL: https://danieltak.com.br
-languageCode: pt-br
+locale: pt-BR
 defaultContentLanguage: "pt"
-defaultContentLang: "pt"
 title: danieltak
 theme: ["PaperMod"]
 
