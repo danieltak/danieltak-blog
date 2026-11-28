@@ -1,2 +1,4 @@
 public/
+public-prod/
 resources/_gen/
+.env
