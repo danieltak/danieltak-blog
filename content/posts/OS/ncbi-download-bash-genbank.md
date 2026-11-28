@@ -18,13 +18,16 @@ cover:
 
 Se você precisa consultar as mesmas montagens de genomas de plantas em várias análises, dá para abrir o site, repetir a busca e baixar os arquivos à mão. O problema aparece quando alguém pergunta quais registros você escolheu e por quê. Com um script, o critério fica registrado junto com os comandos que produziram a seleção.
 
-O [`ncbi_download.sh`][script], que traz o crédito de Micheli Cristina Dias no cabeçalho, divide a tarefa em três etapas. Primeiro, obtém ou lê um catálogo de montagens. Depois, filtra suas linhas e grava uma tabela menor. Por fim, se o download estiver habilitado, usa os caminhos do catálogo para buscar os arquivos das montagens selecionadas. Os números de linha abaixo se referem à revisão ligada no início deste parágrafo.
+O [`ncbi_download.sh` no repositório do blog][script], que traz o crédito de Micheli Cristina Dias no cabeçalho, divide a tarefa em três etapas. Primeiro, obtém ou lê um catálogo de montagens. Depois, filtra suas linhas e grava uma tabela menor. Por fim, se o download estiver habilitado, usa os caminhos do catálogo para buscar os arquivos das montagens selecionadas. Os números de linha abaixo correspondem à cópia do script nesse repositório.
 
 ## O que são o NCBI e o GenBank?
 
 O **NCBI** (*National Center for Biotechnology Information*) faz parte da *National Library of Medicine* dos Estados Unidos e mantém vários recursos de informação biológica. Um deles é o **GenBank**, um banco público de sequências de nucleotídeos com anotações. Já uma **montagem genômica** (*assembly*) é uma representação do genoma construída a partir de dados de sequenciamento. Dependendo da montagem, ela pode conter fragmentos ou sequências organizadas em unidades maiores. [Visão geral do GenBank][genbank] · [Recurso Assembly][assembly]
 
-O arquivo `assembly_summary_genbank.txt` é um catálogo tabulado de montagens da coleção GenBank. Cada linha de dados traz metadados como o identificador da montagem, o organismo e seu nível de montagem. A coluna `ftp_path` indica onde ficam os arquivos daquela montagem. O nome vem do serviço Genomes FTP, enquanto a URL padrão que o script usa para obter o catálogo começa com `https://`. [Genomes FTP][genomes-ftp] · [Perguntas frequentes sobre os relatórios][ftp-faq]
+O arquivo `assembly_summary_genbank.txt` é um catálogo tabulado de montagens da coleção GenBank. Cada linha de dados traz metadados como o identificador da montagem, o organismo e seu nível de montagem. A coluna `ftp_path` indica onde ficam os arquivos daquela montagem. O serviço se chama Genomes FTP, e o script usa HTTPS para obter o catálogo por padrão.
+
+- [Documentação do NCBI Genomes FTP][genomes-ftp]
+- [Perguntas frequentes do NCBI sobre o Genomes FTP][ftp-faq]
 
 ## Como ler o script, por linhas
 
@@ -100,9 +103,9 @@ O ganho maior é separar seleção de transferência. Você pode revisar a tabel
 
 Em uma rotina automática eu começaria pela tabela de seleção. Antes de depender da transferência, faria o script devolver um status de erro confiável e separar a lista de caminhos do relatório. Esse cuidado preserva a vantagem da automação quando a rede falha ou um filtro inesperado encontra mais registros do que o previsto.
 
-[script]: https://github.com/danieltak/studies-and-research/blob/4b8e47c6d782e4939a1ec2c23e6edc355acd09d1/Linux%20POSIX/ncbi_download.sh
+[script]: https://github.com/danieltak/danieltak-blog/blob/master/exemplos/ncbi-download/ncbi_download.sh
 [genbank]: https://www.ncbi.nlm.nih.gov/genbank/genbank/
 [assembly]: https://pmc.ncbi.nlm.nih.gov/articles/PMC4702866/
 [genomes-ftp]: https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/policies-annotation/genomeftp/
-[ftp-faq]: https://www.ncbi.nlm.nih.gov/genome/doc/ftpfaq/
+[ftp-faq]: https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/policies-annotation/genomeftp/#faqs
 [bash]: https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html
