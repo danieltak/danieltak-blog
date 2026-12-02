@@ -1,5 +1,5 @@
 ---
-title: "Receita Shitake"
+title: "Shiitake na manteiga com mirin e óleo de gergelim"
 date: '2024-11-30T23:36:32-03:00'
 # weight: 1
 # aliases: ["/first"]
@@ -12,7 +12,7 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-description: "Prato japonês simples e gostoso como acompanhamento"
+description: "Shiitake salteado na manteiga, temperado com Hondashi e mirin e finalizado com óleo de gergelim."
 
 disableShare: false
 disableHLJS: false
@@ -38,20 +38,17 @@ editPost:
     appendFilePath: true # to append file path to Edit link
 ---
 
-
 ## Ingredientes
 
-- 1 ou 2 bandejas de Shitake
-- 1 sachê de Hondashi
-- Manteiga
-- Saquê Mirin (culinário)
-- Óleo de gergelim
+- 1 ou 2 bandejas de shiitake fresco
+- Manteiga suficiente para untar a frigideira
+- ½ sachê de Hondashi para uma porção menor ou 1 sachê para uma maior
+- ½ xícara de mirin (tempero adocicado de arroz)
+- Um fio de óleo de gergelim
 
 ## Modo de preparo
 
-1. Limpar os cogumelos com papel toalha;
-2. Cortar os cogumelos em fatias finas;
-3. Colocar na panela um pouco de manteiga e depois os cogumelos;
-4. Adicionar o Hondashi (se tiver poucos cogumelos, colocar 1/2 saquinho);
-5. Adicionar meia xícara de Saquê Mirin;
-6. Após poucos minutos, desligue o fogo e adicione óleo de gergelim.
+1. Limpe os cogumelos com papel-toalha e corte em fatias finas.
+2. Derreta a manteiga em uma frigideira em fogo médio. Junte o shiitake e refogue, mexendo de vez em quando, até começar a amaciar.
+3. Acrescente o Hondashi e o mirin. Cozinhe por mais alguns minutos, até o líquido reduzir e envolver os cogumelos.
+4. Desligue o fogo, adicione um fio de óleo de gergelim e sirva como acompanhamento.

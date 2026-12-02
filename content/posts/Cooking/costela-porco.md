@@ -1,5 +1,5 @@
 ---
-title: "Costelinha de porco no missô assada: receita fácil com mel e toque oriental"
+title: "Costelinha de porco com missô e mel no forno ou na churrasqueira"
 date: '2025-11-26T00:11:32-03:00'
 # weight: 1
 # aliases: ["/first"]
@@ -12,7 +12,7 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-description: "Uma costelinha de porco deliciosa"
+description: "Costelinha temperada com missô e limão ou cachaça, assada no forno ou na churrasqueira e finalizada com mel."
 
 disableShare: false
 disableHLJS: false
@@ -27,7 +27,7 @@ UseHugoToc: true
 cover:
     image: images/cooking/costela-porco.png # image path/url
     alt: "Costelinha de porco assada com mel e missô." # alt text
-    caption: "fonte: AI generated" # display caption under cover
+    caption: "Imagem gerada por IA" # display caption under cover
     relative: false # when using page bundles set this to true
     hidden: false # only hide on current single page
     hiddenInSingle: false
@@ -38,35 +38,34 @@ editPost:
     appendFilePath: true # to append file path to Edit link
 ---
 
-## Missô
-
-A costelinha de porco é deliciosa e a sua versão mais famosa é de molho barbecue (BBQ) com mel. Já os orientais usam uma pasta fermentada de soja, chamada missô, comum no ensopado missoshiro.
+O missô é uma pasta fermentada à base de soja. Aqui ele tempera a costelinha, e o mel entra na etapa final para dourar a superfície.
 
 ## Ingredientes
 
 Para cada 1 kg de costelinha:
 
-- 1 colher sopa de missô;
-- 3 limões ou meia xícara de cachaça;
-- 1 colher de sopa de mel ou açúcar (prefira o mel);
+- 1 colher de sopa de missô
+- Suco de 3 limões ou ½ xícara de cachaça
+- 1 colher de sopa de mel ou de açúcar (prefiro mel)
+- Um pouco de água, se precisar diluir o tempero
 
-> O missô pode ser substituído por gochujang ou realizar uma mistura de missô e gochujang.
+Se quiser uma versão mais picante, use gochujang em parte ou no lugar do missô.
 
 ## Modo de preparo
 
-1. Misture o missô com o suco de limão ou a cachaça em um recipiente;
-2. Se a mistura ficar muito pastosa, dilua com um pouco de água;
+Misture o missô com o suco de limão ou a cachaça. Se ficar difícil de espalhar, junte um pouco de água. Passe o tempero dos dois lados da costelinha e reserve o mel ou o açúcar para o final.
 
 ### Forno
 
-1. Embrulhe em papel-alumínio ou papel próprio para assar carnes;
-2. Asse por 2 horas;
-3. Abra o papel alumínio, pincele com o mel ou açúcar;
-4. Asse por mais 30 min, até dourar;
+1. Preaqueça o forno. Use 170 °C como ponto de partida.
+2. Embrulhe a costelinha em papel-alumínio e coloque em uma assadeira com os ossos para baixo.
+3. Asse por cerca de 2 horas e confira se a carne está macia ao espetar com um garfo. Se precisar de mais tempo, feche o papel e continue assando.
+4. Abra o papel com cuidado por causa do vapor. Pincele o mel ou espalhe o açúcar e volte ao forno por até 30 minutos, vigiando até dourar.
 
 ### Churrasqueira
 
-1. Asse com osso virado para baixo, numa altura que não queime a carne;
-2. Espere 1 hora e 30 minutos e verifique o ponto da carne;
-3. Pincele o mel ou açúcar;
-4. Asse por mais 30 min, até dourar;
+1. Coloque a costelinha com os ossos para baixo, em uma área de calor indireto, longe das chamas.
+2. Depois de cerca de 1 hora e 30 minutos, verifique se a carne está macia. O tempo depende da intensidade da brasa e da espessura da peça.
+3. Pincele o mel ou espalhe o açúcar e deixe dourar, acompanhando a cor na etapa final.
+
+Nos dois métodos, confira a temperatura na parte mais grossa da carne, com o termômetro longe do osso. Para cortes inteiros de porco, a referência é pelo menos 63 °C e repouso de 3 minutos antes de cortar. A costelinha costuma precisar de mais tempo para ficar macia. [Orientação do USDA sobre temperatura interna](https://ask.fsis.usda.gov/article/What-is-a-safe-internal-temperature-for-cooking-meat-and-poultry).

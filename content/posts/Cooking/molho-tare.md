@@ -1,5 +1,5 @@
 ---
-title: "Molho Tarê"
+title: "Molho tarê caseiro com shoyu e saquê"
 date: '2025-03-08T23:42:32-03:00'
 # weight: 1
 # aliases: ["/first"]
@@ -12,7 +12,7 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-description: "Molho japonês para usar em grelhados e frituras"
+description: "Molho tarê de shoyu, saquê e açúcar, aromatizado com kombu e katsuobushi para acompanhar grelhados e frituras."
 
 disableShare: false
 disableHLJS: false
@@ -40,12 +40,14 @@ editPost:
 
 ## Ingredientes
 
-- 100 ml de shoyu;
-- 100 ml de saquê;
-- 100 g de açúcar;
-- Kombu (alga);
-- Katsuobushi;
+- 100 ml de shoyu
+- 100 ml de saquê
+- 100 g de açúcar
+- Kombu (alga seca) a gosto
+- Katsuobushi (lascas de bonito seco) a gosto
 
 ## Modo de preparo
 
-1. Reduza por 30 minutos.
+1. Coloque o shoyu, o saquê e o açúcar em uma panela pequena. Aqueça em fogo baixo e mexa até dissolver o açúcar.
+2. Junte o kombu e o katsuobushi e deixe reduzir em fervura branda por cerca de 30 minutos. Mexa de vez em quando e comece a conferir a consistência antes do fim. Quando o molho cobrir as costas de uma colher com uma camada fina, tire do fogo.
+3. Retire o kombu e coe as lascas de peixe. Deixe amornar antes de servir. O molho fica mais espesso à medida que esfria.

@@ -1,5 +1,5 @@
 ---
-title: "Arroz de Sushi"
+title: "Arroz para sushi na panela elétrica"
 date: '2025-03-09T00:11:32-03:00'
 # weight: 1
 # aliases: ["/first"]
@@ -12,7 +12,7 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-description: "O principal ingrediente para preparar um sushi"
+description: "Como cozinhar arroz japonês de grão curto na panela elétrica e temperá-lo com vinagre de arroz, açúcar e saquê."
 
 disableShare: false
 disableHLJS: false
@@ -38,24 +38,25 @@ editPost:
     appendFilePath: true # to append file path to Edit link
 ---
 
-## Relevância
-
-O arroz é o principal ingrediente para preparar um sushi, sem o tempero correto ou tipo de arroz correto, o sushi pode perder o sabor ou até mesmo não "dar certo", por não ficar grudadinho para enrolar.
+Use arroz japonês de grão curto. Os grãos ficam unidos depois de cozidos, o que facilita na hora de enrolar o sushi.
 
 ## Ingredientes
 
-- 6 copos de arroz;
-- 10 copos de água;
-- 10 colheres de sopa de açúcar, um pouco mais do que colher rasa;
-- 1 colher de sopa de sal;
-- 1 colher de sopa rasa de Aji-no-Moto (MSG - glutamato monossódico);
-- 3/4 xícara de chá de vinagre de arroz (tozan);
-- 3 colheres sopa de saquê;
+- 6 copos de arroz japonês de grão curto
+- 10 copos de água
+- 10 colheres de sopa de açúcar, um pouco acima do nível da colher
+- 1 colher de sopa de sal
+- 1 colher de sopa rasa de glutamato monossódico (Aji-no-Moto)
+- ¾ de xícara de chá de vinagre de arroz (como Tozan)
+- 3 colheres de sopa de saquê
 
-> O arroz deve ser do tipo japonês com **grão curto**.
+Use o mesmo copo para medir o arroz e a água. Se a receita ultrapassar a capacidade da sua panela elétrica, divida o preparo em levas e divida o tempero na mesma proporção.
 
 ## Modo de preparo
 
-1. Coloque o arroz e a água na panela elétrica para cozinhar.
-2. Misture os outros temperos num recipiente e esquente um pouco no fogo ou no microondas.
-3. Depois que o arroz estiver pronto, misture o tempero com o arroz. 
+1. Lave o arroz, escorra e coloque na panela elétrica com a água medida. Cozinhe no ciclo indicado para arroz branco.
+2. Misture o vinagre, o saquê, o açúcar, o sal e o glutamato. Aqueça levemente até dissolver os temperos.
+3. Passe o arroz ainda quente para uma travessa larga. Regue com o tempero e misture com uma espátula, em movimentos de corte, para preservar os grãos.
+4. Deixe amornar antes de montar o sushi.
+
+Para ver o movimento da espátula, consulte o [guia de preparo de arroz para sushi da Kikkoman](https://www.kikkoman.com/en/cookbook/basic/rice/sushimeshi.html).
