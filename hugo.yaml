@@ -4,6 +4,20 @@ defaultContentLanguage: "pt"
 title: danieltak
 theme: ["PaperMod"]
 
+module:
+  mounts:
+    - source: static
+      target: static
+    - source: exemplos/cmake-moderno
+      target: static/exemplos/cmake-moderno
+      files:
+        - CMakeLists.txt
+        - CMakePresets.json
+        - include/soma.hpp
+        - src/soma.cpp
+        - src/main.cpp
+        - tests/soma_test.cpp
+
 enableInlineShortcodes: true
 enableRobotsTXT: true
 enableEmoji: true
