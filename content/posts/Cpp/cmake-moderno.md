@@ -26,7 +26,9 @@ Hoje, a escolha faz mais diferença quando o projeto precisa circular entre ambi
 
 ## Uma biblioteca, um programa e um teste
 
-O exemplo soma uma sequência de inteiros. A biblioteca aceita um `std::span`, então tanto o programa quanto o teste podem passar seus próprios dados sem copiá-los. Os arquivos ficam no diretório `exemplos/cmake-moderno` do repositório e podem ser baixados pelos links abaixo e pelo link dos presets.
+O exemplo soma uma sequência de inteiros. A biblioteca aceita um `std::span`, então tanto o programa quanto o teste podem passar seus próprios dados sem copiá-los.
+
+[Veja o projeto completo no GitHub (`exemplos/cmake-moderno`)][example-github] ou baixe os arquivos individualmente pelos links do artigo.
 
 - [`include/soma.hpp`][example-header] declara a interface pública, que usa `std::span` do C++20.
 - [`src/soma.cpp`][example-library] implementa a soma. O valor inicial `0LL` faz com que o acumulador de `std::accumulate` tenha tipo `long long`.
@@ -139,6 +141,7 @@ Para modernizar um projeto aos poucos, escolha uma biblioteca e rastreie de onde
 [qt-cmdline]: https://doc.qt.io/qt-6/cmake-build-on-cmdline.html
 [yocto-sdk]: https://docs.yoctoproject.org/sdk-manual/intro.html
 [cmake4]: https://cmake.org/cmake/help/v4.0/release/4.0.html
+[example-github]: https://github.com/danieltak/danieltak-blog/tree/master/exemplos/cmake-moderno
 [example-cmake]: /exemplos/cmake-moderno/CMakeLists.txt
 [example-presets]: /exemplos/cmake-moderno/CMakePresets.json
 [example-header]: /exemplos/cmake-moderno/include/soma.hpp
