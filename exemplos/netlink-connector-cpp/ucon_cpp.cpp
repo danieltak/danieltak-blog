@@ -17,6 +17,7 @@ namespace {
 
 constexpr std::uint32_t test_index = CN_NETLINK_USERS + 3;
 constexpr std::uint32_t test_value = 0x456;
+constexpr std::uint32_t test_notification_value = test_value + 1;
 constexpr cb_id test_id{test_index, test_value};
 
 void print_message(const cn_msg& message)
@@ -57,7 +58,9 @@ void listen(int fd)
                 std::cerr << "Mensagem Connector inválida ou truncada\n";
                 continue;
             }
-            if (message->id.idx == test_index && message->id.val == test_value) {
+            if (message->id.idx == test_index &&
+                (message->id.val == test_value ||
+                 message->id.val == test_notification_value)) {
                 print_message(*message);
             }
         }

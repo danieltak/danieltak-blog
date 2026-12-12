@@ -32,7 +32,7 @@ sudo insmod samples/connector/cn_test.ko
 sudo ./build/ucon_cpp
 ```
 
-O módulo envia um contador por segundo. Em outro terminal, o modo de envio exercita o callback registrado pelo módulo:
+O módulo recebe mensagens no identificador `{CN_NETLINK_USERS + 3, 0x456}` e envia um contador por segundo com o identificador `{CN_NETLINK_USERS + 3, 0x457}`. O `ucon_cpp` reconhece os dois. Em outro terminal, o modo de envio exercita o callback registrado pelo módulo:
 
 ```bash
 sudo ./build/ucon_cpp --send 10
