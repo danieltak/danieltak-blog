@@ -3,3 +3,4 @@ public-prod/
 resources/_gen/
 .env
 /.hugo_build.lock
+danieltak-blog-poste/

@@ -1,0 +1,176 @@
+baseURL: https://danieltak.com.br
+locale: pt-BR
+defaultContentLanguage: "pt"
+title: danieltak
+theme: ["PaperMod"]
+
+module:
+  mounts:
+    - source: static
+      target: static
+    - source: exemplos/cmake-moderno
+      target: static/exemplos/cmake-moderno
+      files:
+        - CMakeLists.txt
+        - CMakePresets.json
+        - include/soma.hpp
+        - src/soma.cpp
+        - src/main.cpp
+        - tests/soma_test.cpp
+
+enableInlineShortcodes: true
+enableRobotsTXT: true
+enableEmoji: true
+pygmentsUseClasses: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+mainsections: ["posts", "danieltak"]
+
+# googleAnalytics: UA-123-45
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+params:
+  env: production # to enable google analytics, opengraph, twitter-cards and schema.
+  title: danieltak
+  description: "De um curioso para outro curioso"
+  keywords: [Blog, Tecnologia, Programação]
+  author: danieltak
+  # author: ["Me", "You"] # multiple authors
+  images: ["<link or path of image for opengraph, twitter-cards>"]
+  DateFormat: "2 Jan 2006"
+  defaultTheme: auto # dark, light
+  disableThemeToggle: false
+
+  ShowReadingTime: true
+  ShowShareButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: false
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  UseHugoToc: true
+  disableSpecial1stPost: false
+  disableScrollToTop: false
+  comments: false
+  hidemeta: false
+  hideSummary: false
+  showtoc: false
+  tocopen: false
+
+  assets:
+    # disableHLJS: true # to disable highlight.js
+    # disableFingerprinting: true
+    # favicon: "favicon.ico"
+    # favicon16x16: "<link / abs url>"
+    # favicon32x32: "<link / abs url>"
+    # apple_touch_icon: "<link / abs url>"
+    # safari_pinned_tab: "<link / abs url>"
+
+  label:
+    text: "Home"
+    icon: /apple-touch-icon.png
+    iconHeight: 35
+
+  # home-info mode
+  homeInfoParams:
+    Title: "danieltak"
+    Content: De um curioso para outro curioso
+
+  socialIcons:
+    - name: linkedin
+      url: "https://www.linkedin.com/in/daniel-takeshi-watanabe"
+    - name: stackoverflow
+      url: "https://stackexchange.com/users/10431195/danieltakeshi"
+    - name: github
+      url: "https://github.com/danieltak"
+
+  googleAnalytics: G-42TTSQCNKE
+  analytics:
+    google:
+      SiteVerificationTag: "G-42TTSQCNKE"
+    bing:
+      SiteVerificationTag: "XYZabc"
+    yandex:
+      SiteVerificationTag: "XYZabc"
+
+  cover:
+    hidden: true # hide everywhere but not in structured data
+    hiddenInList: true # hide on list pages and home
+    hiddenInSingle: true # hide on single page
+
+  editPost:
+    URL: "https://github.com/danieltak/danieltak-blog/blob/master/content"
+    Text: "Sugerir Alterações" # edit text
+    appendFilePath: true # to append file path to Edit link
+
+  # for search
+  # https://fusejs.io/api/options.html
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.2
+    minMatchCharLength: 0
+    limit: 10 # refer: https://www.fusejs.io/api/methods.html#search
+    keys: ["title", "permalink", "summary", "content"]
+
+  math: true
+
+menu:
+  main:
+    - identifier: procurar
+      name: Procurar
+      url: /procurar/
+      weight: 5
+    - identifier: categorias
+      name: Categorias
+      url: /categorias/
+      weight: 20
+    - identifier: tags
+      name: Tags
+      url: /tags/
+      weight: 20
+    - identifier: archives
+      name: Arquivos
+      url: /arquivos/
+      weight: 30
+# Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
+
+markup:
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['\[', '\]']]
+          inline: [['\(', '\)']]
+  highlight:
+    noClasses: false
+    # anchorLineNos: true
+    # codeFences: true
+    # guessSyntax: true
+    # lineNos: true
+    # style: monokai
+
+taxonomies:
+  category: "categorias"
+  tag: "tags"
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON # necessary for search
+
+# Sitemap
+
+sitemap:
+  disable: false
+  filename: sitemap.xml
+  changeFreq: ""
+  priority: -1

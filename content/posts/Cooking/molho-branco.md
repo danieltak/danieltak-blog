@@ -1,5 +1,5 @@
 ---
-title: "Molho branco com requeijão e queijo"
+title: "Molho Branco"
 date: '2025-03-07T23:11:32-03:00'
 # weight: 1
 # aliases: ["/first"]
@@ -12,7 +12,7 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-description: "Molho branco cremoso para massas, feito com manteiga, farinha, leite, caldo de galinha e requeijão."
+description: "Molho branco para macarrão e outras massas"
 disableShare: false
 disableHLJS: false
 hideSummary: false
@@ -37,25 +37,27 @@ editPost:
     appendFilePath: true # to append file path to Edit link
 ---
 
-O requeijão dá cremosidade ao molho, e o queijo muda bastante o sabor. Minha preferência é por queijo azul, como o gorgonzola.
-
 ## Ingredientes
 
-- 2 colheres de manteiga
-- 1 colher de farinha de trigo
-- Leite e caldo de galinha
-- ½ pote de requeijão
-- Gorgonzola ou outro queijo a gosto
-- Noz-moscada a gosto
+- Manteiga;
+- Farinha de trigo;
+- Leite;
+- Caldo de Galinha;
+- Requeijão;
+- Queijo (Gorgonzola ou outro);
+- Noz-moscada;
 
-Para começar, use colheres de sopa para a manteiga e a farinha e cerca de 1 xícara de leite, com um pouco de caldo já preparado. Ajuste o líquido à consistência que quiser.
+> Qualquer queijo pode ser utilizado na receita. Utilize o de sua preferência, a minha é o blue cheese.
 
 ## Modo de preparo
 
-1. Derreta a manteiga em fogo médio. Junte a farinha e mexa até formar uma pasta lisa.
-2. Acrescente o leite aos poucos, mexendo com um batedor a cada adição. Junte o caldo de galinha e cozinhe, mexendo, até o molho começar a engrossar.
-3. Abaixe o fogo, junte o requeijão e o queijo em pedaços pequenos e mexa até incorporar.
-4. Se ficar ralo, cozinhe mais um pouco em fogo baixo, mexendo. Se ficar espesso demais, junte um pouco de leite.
-5. Desligue o fogo, rale noz-moscada por cima e sirva.
+1. Coloque 2 colheres de manteiga na panela e espere derreter em fogo médio.
+2. Coloque uma colher de farinha de trigo e mexa bem para não "empelotar".
+3. Coloque o leite e o caldo de galinha.
 
-A adição gradual do leite ajuda a evitar grumos. [Guia de molho branco da extensão da Purdue University](https://www.extension.purdue.edu/county/boone/4-H-Youth-Development/_docs/4h_cooking_201_book.pdf#page=77).
+> Mexendo sempre!
+
+4. Coloque meio pote de requeijão e os queijos a gosto.
+5. Mexa e verifique a consistência. Se estiver muito líquido, adicione mais farinha de trigo.
+6. Assim que estiver com uma consistência de molho, desligue o fogo.
+7. Rale noz-moscada e estará pronto para servir!

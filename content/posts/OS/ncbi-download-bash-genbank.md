@@ -8,23 +8,23 @@ showToc: true
 draft: false
 description: "Entenda o catálogo de montagens do NCBI e acompanhe o ncbi_download.sh por linhas, da seleção de colunas com awk à etapa de download com wget."
 cover:
-    image: images/ncbi-download/catalogo-genbank-bash-diversidade.png
-    alt: "Terminal com dados genômicos ao lado de representações de uma bactéria, um fungo, um animal, uma planta e um vírus"
+    image: images/ncbi-download/catalogo-genbank-bash.png
+    alt: "Terminal com linhas de dados genômicos, uma folha prensada e uma pilha de arquivos"
     caption: "Ilustração gerada por IA"
     relative: false
     hidden: false
     hiddenInSingle: false
 ---
 
-Se você precisa consultar as mesmas montagens genômicas em várias análises, dá para abrir o site, repetir a busca e baixar os arquivos à mão. O problema aparece quando alguém pergunta quais registros você escolheu e por quê. Com um script, o critério fica registrado junto com os comandos que produziram a seleção.
+Se você precisa consultar as mesmas montagens de genomas de plantas em várias análises, dá para abrir o site, repetir a busca e baixar os arquivos à mão. O problema aparece quando alguém pergunta quais registros você escolheu e por quê. Com um script, o critério fica registrado junto com os comandos que produziram a seleção.
 
 O [`ncbi_download.sh` no repositório do blog][script], que traz o crédito de Micheli Cristina Dias no cabeçalho, divide a tarefa em três etapas. Primeiro, obtém ou lê um catálogo de montagens. Depois, filtra suas linhas e grava uma tabela menor. Por fim, se o download estiver habilitado, usa os caminhos do catálogo para buscar os arquivos das montagens selecionadas. Os números de linha abaixo correspondem à cópia do script nesse repositório.
 
 ## O que são o NCBI e o GenBank?
 
-O **NCBI** (*National Center for Biotechnology Information*) faz parte da *National Library of Medicine* dos Estados Unidos e mantém vários recursos de informação biológica. Um deles é o **GenBank**, um banco público de sequências de nucleotídeos com anotações. Seu conteúdo não se limita a plantas: inclui sequências associadas a animais, plantas, fungos, bactérias, arqueias, vírus e muitas outras fontes biológicas. Já uma **montagem genômica** (*assembly*) é uma representação do genoma construída a partir de dados de sequenciamento. Dependendo da montagem, ela pode conter fragmentos ou sequências organizadas em unidades maiores. [Visão geral do GenBank][genbank] · [Recurso Assembly][assembly]
+O **NCBI** (*National Center for Biotechnology Information*) faz parte da *National Library of Medicine* dos Estados Unidos e mantém vários recursos de informação biológica. Um deles é o **GenBank**, um banco público de sequências de nucleotídeos com anotações. Já uma **montagem genômica** (*assembly*) é uma representação do genoma construída a partir de dados de sequenciamento. Dependendo da montagem, ela pode conter fragmentos ou sequências organizadas em unidades maiores. [Visão geral do GenBank][genbank] · [Recurso Assembly][assembly]
 
-O arquivo `assembly_summary_genbank.txt` é um catálogo tabulado de montagens da coleção GenBank. Portanto, ele representa um recorte do GenBank, não o banco inteiro. Cada linha de dados traz metadados como o identificador da montagem, o organismo e seu nível de montagem. A coluna `ftp_path` indica onde ficam os arquivos daquela montagem. O serviço se chama Genomes FTP, e o script usa HTTPS para obter o catálogo por padrão.
+O arquivo `assembly_summary_genbank.txt` é um catálogo tabulado de montagens da coleção GenBank. Cada linha de dados traz metadados como o identificador da montagem, o organismo e seu nível de montagem. A coluna `ftp_path` indica onde ficam os arquivos daquela montagem. O serviço se chama Genomes FTP, e o script usa HTTPS para obter o catálogo por padrão.
 
 - [Documentação do NCBI Genomes FTP][genomes-ftp]
 - [Perguntas frequentes do NCBI sobre o Genomes FTP][ftp-faq]
@@ -77,25 +77,24 @@ A linha 239 termina o ramo de `--verbose` com `;;6`. O Bash rejeita essa sintaxe
 
 Depois dos argumentos, as linhas 350–377 chamam o download do catálogo se `-di` estiver ativo, exigem um valor para `INPUT_FILE`, produzem a tabela e, com `-d`, chamam a etapa de download dos arquivos. Só `-di` baixa o catálogo, embora a mensagem de erro cite `-d`. A validação verifica se o nome da entrada está preenchido, e o `exit 0` do final pode encobrir falhas das funções anteriores.
 
-## Um exemplo local com registros de grupos diferentes
+## Um exemplo local com dois registros fictícios
 
-O exemplo abaixo demonstra apenas a seleção de metadados. Ele usa uma levedura, uma bactéria e uma planta para deixar claro que o filtro não é botânico. Gere um catálogo com três linhas de 20 colunas e use uma cópia local do script em que `;;6` tenha sido corrigido para `;;`. Os identificadores são inventados e os endereços `example.invalid` são ilustrativos.
+O exemplo abaixo demonstra apenas a seleção de metadados. Gere um catálogo com duas linhas de 20 colunas e use uma cópia local do script em que `;;6` tenha sido corrigido para `;;`. Os identificadores são inventados e os endereços `example.invalid` são ilustrativos.
 
 ```bash
 printf '%s\n' \
-  'ASSEMBLY_A.1|PRJ_EXEMPLO_A|AMOSTRA_A|-|-|100|-|Saccharomyces cerevisiae|-|-|-|Chromosome|-|-|-|-|-|-|-|https://example.invalid/a' \
-  'ASSEMBLY_B.1|PRJ_EXEMPLO_B|AMOSTRA_B|-|-|200|-|Escherichia coli|-|-|-|Complete Genome|-|-|-|-|-|-|-|https://example.invalid/b' \
-  'ASSEMBLY_C.1|PRJ_EXEMPLO_C|AMOSTRA_C|-|-|300|-|Arabidopsis thaliana|-|-|-|Scaffold|-|-|-|-|-|-|-|https://example.invalid/c' \
+  'PLANTA_A.1|PRJ_EXEMPLO_A|AMOSTRA_A|-|-|100|-|Girassol|-|-|-|Scaffold|-|-|-|-|-|-|-|https://example.invalid/a' \
+  'PLANTA_B.1|PRJ_EXEMPLO_B|AMOSTRA_B|-|-|200|-|Feijão|-|-|-|Contig|-|-|-|-|-|-|-|https://example.invalid/b' \
   | tr '|' '\t' > catalogo.tsv
 
 bash ncbi_download.sh -i catalogo.tsv -o selecao.tsv \
-  -on '^Saccharomyces cerevisiae$' -fmt '1,8,12,20'
+  -on '^Girassol$' -fmt '1,8,12,20'
 ```
 
 `selecao.tsv` fica com uma linha. A ordem das colunas segue a opção `-fmt`.
 
 ```text
-ASSEMBLY_A.1    Saccharomyces cerevisiae    Chromosome    https://example.invalid/a
+PLANTA_A.1    Girassol    Scaffold    https://example.invalid/a
 ```
 
 ## O que vale a pena automatizar?

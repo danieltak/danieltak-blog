@@ -1,5 +1,5 @@
 ---
-title: "Karê de legumes com curry em pó"
+title: "Receita Karê"
 date: '2024-09-30T23:11:32-03:00'
 # weight: 1
 # aliases: ["/first"]
@@ -12,7 +12,7 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-description: "Karê de legumes servido com arroz, feito com curry em pó e engrossado com farinha de trigo."
+description: "Prato japonês de ensopado de carne com curry"
 disableShare: false
 disableHLJS: false
 hideSummary: false
@@ -37,30 +37,56 @@ editPost:
     appendFilePath: true # to append file path to Edit link
 ---
 
-O karê é um prato japonês com molho de curry, geralmente servido com arroz branco. Para os legumes, recomendo batata e cenoura, com chuchu ou abobrinha para completar. Dá para aproveitar também o que estiver na estação.
 
-## Curry em pó e curry em bloco
+## O que é?
 
-O curry em pó é uma mistura de especiarias. O curry em bloco, como o Golden Curry, já contém farinha e gordura e engrossa o molho ao dissolver. Nesta receita, uso o pó para temperar e acrescento a farinha separadamente. Prefiro usar um curry indiano mais picante. [Ingredientes do Golden Curry, da S&B](https://www.sbfoods-worldwide.com/products/search/007.html).
+O [karê][Caril japonês] é um dos pratos da culinária japonesa, normalmente ele é servido com arroz branco. A base é feita com o tempero de pó de [curry][Caril], que é uma mistura de especiarias e varia em cada país da Ásia, as principais marcas vendidas no Brasil são do Japão e da Índia.
 
-![Embalagem do curry japonês Golden Curry](/posts/images/kare/golden_curry.png)
+Do Japão:
 
-![Curry indiano em pó](/posts/images/kare/curry-india.webp)
+![CurryJapones](/posts/images/kare/golden_curry.png)
+
+Da Índia:
+
+![CurryIndiano](/posts/images/kare/curry-india.webp)
+
+A principal diferença entre os condimentos de curry japonês e indiano reside na sua composição e nos perfis de sabor resultantes. O curry japonês em pó normalmente contém uma mistura de açafrão-da-terra, cominho, coentro, feno-grego e outras especiarias, frequentemente combinadas com farinha, óleo e, às vezes, açúcar ou outros adoçantes para um sabor mais suave e doce. Geralmente, ele vem em forma de bloco, facilitando o derretimento em uma consistência semelhante a um ensopado.
+
+O curry indiano em pó, por outro lado, varia muito dependendo da mistura específica e das preferências regionais. Normalmente, apresenta uma combinação mais complexa de especiarias como açafrão-da-terra, cominho, coentro, pimentas, gengibre, alho, cravo, cardamomo, canela e muitas outras. As proporções e as especiarias específicas usadas determinam a intensidade e a complexidade do sabor final, variando de suave a intensamente picante. Os pós de curry indianos geralmente são vendidos como uma mistura de pó moído, oferecendo maior versatilidade em sua aplicação. Ao contrário do pó de curry japonês, o curry indiano em pó normalmente não inclui farinha, óleo ou adoçantes.
+
+Eu, particularmente, prefiro o indiano, por ser mais picante.
 
 ## Ingredientes
 
-- 1 cebola
-- Legumes a gosto, como batata, cenoura, chuchu ou abobrinha
-- Óleo para refogar
-- Água quente para cozinhar os legumes
-- 1 colher de sopa de farinha de trigo
-- Um pouco de água fria para dissolver a farinha
-- Curry em pó e sal a gosto
+- 1 Cebola
+- Curry em pó
+- Farinha de trigo
+- Sal
+- Legumes
+
+> Qualquer legume pode ser utilizado na receita, utilize geralmente o legume da estação ou o que tiver em casa.
+> Uma recomendação pessoal é usar batatas e cenoura, com algum complemento como chuchu ou abobrinha.
 
 ## Modo de preparo
 
-1. Corte a cebola e os legumes em cubos. Aqueça um pouco de óleo e refogue a cebola.
-2. Junte os legumes mais firmes, como batata e cenoura, e coloque água quente até quase cobri-los. Se usar abobrinha, coloque-a mais perto do fim do cozimento.
-3. Quando os legumes estiverem macios, dissolva a farinha em um pouco de água fria. Misture o curry nessa mesma tigela e despeje aos poucos na panela, mexendo.
-4. Cozinhe em fervura branda até o caldo engrossar. Se quiser engrossar mais, dissolva outra pequena porção de farinha em água fria antes de acrescentar.
-5. Prove, ajuste o curry e o sal e sirva com arroz branco.
+1. Cortar 1 cebola em cubos
+2. Cortar os legumes em cubos
+3. Colocar óleo em uma panela para esquentar
+4. Colocar a cebola e refogar um pouco, depois colocar o restante dos legumes. Misturar um pouco e depois colocar água quente e deixar cozinhar.
+5. Depois de cozido, colocar em um travessa, água fria, 1 colher de sopa de farinha e 1 colher de curry e sal.
+
+> Na parte anterior, é importante não colocar a farinha diretamente na panela com caldo quente, pois empelota e não mistura adequadamente. Coloque em um recipiente à parte com água fria (temperatura ambiente).
+
+6. Misture bem os ingredientes da etapa anterior e coloque no caldo de legumes.
+7. Experimente. Caso falte farinha e esteja muito líquido, acrescente mais farinha até engrossar. Mas sempre misture em água fria e depois coloque na panela.
+8. Se estiver com pouco tempero do curry ou sal, coloque mais, a gosto.
+
+## Referências
+
+- [Caril japonês]
+
+[Caril japonês]: https://pt.wikipedia.org/wiki/Caril_japon%C3%AAs
+
+- [Caril]
+
+[Caril]: https://pt.wikipedia.org/wiki/Caril

@@ -4,20 +4,6 @@ defaultContentLanguage: "pt"
 title: danieltak
 theme: ["PaperMod"]
 
-module:
-  mounts:
-    - source: static
-      target: static
-    - source: exemplos/cmake-moderno
-      target: static/exemplos/cmake-moderno
-      files:
-        - CMakeLists.txt
-        - CMakePresets.json
-        - include/soma.hpp
-        - src/soma.cpp
-        - src/main.cpp
-        - tests/soma_test.cpp
-
 enableInlineShortcodes: true
 enableRobotsTXT: true
 enableEmoji: true
@@ -142,13 +128,6 @@ menu:
 # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
 
 markup:
-  goldmark:
-    extensions:
-      passthrough:
-        enable: true
-        delimiters:
-          block: [['\[', '\]']]
-          inline: [['\(', '\)']]
   highlight:
     noClasses: false
     # anchorLineNos: true
