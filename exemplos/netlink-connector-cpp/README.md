@@ -60,7 +60,7 @@ Se `socket()` responder com `Protocol not supported`, verifique `CONFIG_CONNECTO
 ## Limites importantes
 
 - Netlink pode perder notificações quando há pressão de memória ou estouro da fila de recepção;
-- o exemplo aumenta `SO_RCVBUF`, trata `ENOBUFS` e verifica lacunas de sequência por CPU, mas ainda precisa reconciliar o estado com `/proc` depois de uma perda;
+- o exemplo aumenta `SO_RCVBUF`, valida que o remetente é o kernel, trata `ENOBUFS` e verifica lacunas de sequência por CPU, mas ainda precisa reconciliar o estado com `/proc` depois de uma perda;
 - Process Connector observa eventos do host e não fornece, sozinho, semântica de auditoria, histórico durável ou uma fotografia inicial dos processos já existentes;
 - PIDs podem ser reutilizados; não trate um PID isolado como identidade eterna de um processo.
 

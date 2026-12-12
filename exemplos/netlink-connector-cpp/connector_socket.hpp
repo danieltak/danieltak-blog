@@ -169,11 +169,14 @@ inline void send_empty_message(int fd, cb_id id, std::uint32_t sequence)
 
 inline std::size_t receive_datagram(int fd, std::span<std::byte> buffer)
 {
+    sockaddr_nl peer{};
     iovec iov{
         .iov_base = buffer.data(),
         .iov_len = buffer.size(),
     };
     msghdr message{};
+    message.msg_name = &peer;
+    message.msg_namelen = sizeof(peer);
     message.msg_iov = &iov;
     message.msg_iovlen = 1;
 
@@ -183,6 +186,9 @@ inline std::size_t receive_datagram(int fd, std::span<std::byte> buffer)
     }
     if ((message.msg_flags & MSG_TRUNC) != 0) {
         throw std::runtime_error("datagrama Netlink truncado; aumente o buffer de leitura");
+    }
+    if (peer.nl_family != AF_NETLINK || peer.nl_pid != 0) {
+        throw std::runtime_error("datagrama Connector não foi enviado pelo kernel");
     }
     return static_cast<std::size_t>(received);
 }
